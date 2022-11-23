@@ -1,0 +1,12 @@
+{
+  "name": "jakota/formhandler-private",
+  "type": "typo3-cms-extension",
+  "description": "The swiss army knife for all kinds of mailforms, completely new written using the MVC concept. Result: Flexibility, Flexibility, Flexibility  :-).",
+  "homepage": "https://github.com/JAK0TA/formhandler",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=8.0",
+    "tecnickcom/tcpdf": "^6.0",
+    "parsecsv/php-parsecsv": "^1.3"
+  }
+}
