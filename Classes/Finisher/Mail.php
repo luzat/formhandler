@@ -477,10 +477,10 @@ class Mail extends AbstractFinisher {
     $view->setPredefined($this->predefined);
     $view->setComponentSettings($this->emailSettings);
     $templateCode = $this->globals->getTemplateCode();
-    if (isset($this->settings['templateFile'])) {
+    if ($this->settings['templateFile'] ?? false) {
       $templateCode = $this->utilityFuncs->readTemplateFile('', $this->settings);
     }
-    if (isset($this->emailSettings['templateFile'])) {
+    if ($this->emailSettings['templateFile'] ?? false) {
       $templateCode = $this->utilityFuncs->readTemplateFile('', $this->emailSettings);
     }
 
