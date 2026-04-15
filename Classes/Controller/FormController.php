@@ -43,9 +43,11 @@ class FormController extends AbstractClass
     protected string $templateFile = '';
     protected array $langFiles = [];
     protected ?Configuration $configuration = null;
+    protected array $processSettings = [];
 
-    public function process()
+    public function process(array $settings)
     {
+        $this->processSettings = $settings;
         $this->init();
         $this->storeFileNamesInGP();
         $this->processFileRemoval();
@@ -1426,6 +1428,7 @@ class FormController extends AbstractClass
             unset($settings['predef.']);
             $settings = $this->utilityFuncs->mergeConfiguration($settings, $predefSettings);
         }
+        $settings = $this->utilityFuncs->mergeConfiguration($settings, $this->processSettings);
         return $settings;
     }
 }

@@ -46,7 +46,7 @@ class Dispatcher extends AbstractPlugin
      */
     protected $utilityFuncs;
 
-    public function main()
+    public function main(array $settings)
     {
         $this->componentManager = GeneralUtility::makeInstance(Manager::class);
         $this->globals = GeneralUtility::makeInstance(Globals::class);
@@ -86,7 +86,7 @@ class Dispatcher extends AbstractPlugin
             $controller->setPredefined($predef);
         }
 
-        $result = $controller->process();
+        $result = $controller->process($settings);
         return $result;
     }
 }
