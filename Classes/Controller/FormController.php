@@ -330,7 +330,7 @@ class FormController extends AbstractClass
                             $finisher->validateConfig();
                             $result = $finisher->process();
                             if ($result->hasResponse()) {
-                                $this->globals->getSession()->set('finished', true);
+                                $this->globals->getSession()->reset();
                                 return $result->response;
                             }
                             if ($result->hasGp()) {
@@ -343,7 +343,7 @@ class FormController extends AbstractClass
                     }
                 }
             }
-            $this->globals->getSession()->set('finished', true);
+            $this->globals->getSession()->reset();
         }
         $response = $this->responseFactory->createResponse()
             ->withBody($this->streamFactory->createStream('finished'));
@@ -664,7 +664,6 @@ class FormController extends AbstractClass
             'inserted_uid' => null,
             'inserted_tstamp' => null,
             'key_hash' => null,
-            'finished' => null,
         ];
         $this->globals->getSession()->setMultiple($values);
         $this->gp = $gp;
