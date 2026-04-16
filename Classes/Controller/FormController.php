@@ -720,6 +720,7 @@ class FormController extends AbstractClass
         $this->globals->setFormID($this->utilityFuncs->getSingle($this->settings, 'formID'));
         $this->globals->setFormValuesPrefix($this->formValuesPrefix);
         $this->gp = $this->utilityFuncs->getMergedGP();
+        $this->submitted = $this->isFormSubmitted();
 
         if (!isset($this->settings['uniqueFormID']) || !$this->settings['uniqueFormID']) {
             if (isset($this->gp['randomID'])) {
@@ -746,8 +747,14 @@ class FormController extends AbstractClass
         }
         $session->init($this->gp, $sessionConfig);
         $session->start();
-        $this->globals->setSession($session);
 
+        if (!$this->submitted &&
+          ((int) ($session->get('currentStep') ?? 1) > (int) ($session->get('lastStep') ?? 1))
+        ) {
+          $session->reset();
+        }
+
+        $this->globals->setSession($session);
         $currentStepFromSession = $this->globals->getSession()->get('currentStep');
         $prevStep = $currentStepFromSession;
         if ((int)$prevStep !== (int)$currentStepFromSession) {
@@ -768,8 +775,6 @@ class FormController extends AbstractClass
         $this->storeSettingsInSession();
 
         $this->mergeGPWithSession();
-
-        $this->submitted = $this->isFormSubmitted();
 
         $this->globals->setSubmitted($this->submitted);
         if ($this->globals->getSession()->get('creationTstamp') === null) {
