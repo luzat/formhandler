@@ -324,6 +324,7 @@ class GeneralUtility implements SingletonInterface
         }
         $conf = [
             'parameter' => $redirect,
+            'additionalParams' => '&' . http_build_query($addParams, '', '&', PHP_QUERY_RFC3986),
         ];
 
         $url = Globals::getCObj()->createUrl($conf);
