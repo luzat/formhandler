@@ -65,28 +65,27 @@ class Dispatcher extends AbstractPlugin
          * - Required fields
          * - Redirect page
          */
-        $templateFile = $this->pi_getFFvalue($this->cObj->data['pi_flexform'], 'template_file', 'sDEF');
-        $langFile = $this->pi_getFFvalue($this->cObj->data['pi_flexform'], 'lang_file', 'sDEF');
-        $predef = $this->pi_getFFvalue($this->cObj->data['pi_flexform'], 'predefined', 'sDEF');
+        $templateFile = $this->pi_getFFvalue($this->cObj->data['pi_flexform'], 'template_file');
+        $langFile = $this->pi_getFFvalue($this->cObj->data['pi_flexform'], 'lang_file');
+        $predef = $this->pi_getFFvalue($this->cObj->data['pi_flexform'], 'predefined') ?? '';
 
-        $this->globals->setCObj($this->cObj);
-        $this->globals->setRequest($this->request);
-        $this->globals->getCObj()->setCurrentVal($predef);
-        $this->globals->setPredef($predef);
+        Globals::setCObj($this->cObj);
+        Globals::setRequest($this->request);
+        Globals::getCObj()->setCurrentVal($predef);
+        Globals::setPredef($predef);
 
         $controller = GeneralUtility::makeInstance(FormController::class);
 
-        if (strlen($templateFile) > 0) {
+        if ($templateFile) {
             $controller->setTemplateFile($templateFile);
         }
-        if (strlen($langFile) > 0) {
+        if ($langFile) {
             $controller->setLangFiles([$langFile]);
         }
-        if (strlen($predef) > 0) {
+        if ($predef) {
             $controller->setPredefined($predef);
         }
 
-        $result = $controller->process($settings);
-        return $result;
+        return $controller->process($settings);
     }
 }

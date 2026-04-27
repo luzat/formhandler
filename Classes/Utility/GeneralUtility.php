@@ -1099,7 +1099,7 @@ class GeneralUtility implements SingletonInterface
     {
         $valueConditions = preg_split('/\s*(!=|\^=|\$=|~=|>=|<=|=|<|>)\s*/', $condition, -1, PREG_SPLIT_DELIM_CAPTURE);
 
-        $conditionOperator = trim($valueConditions[1]);
+        $conditionOperator = trim($valueConditions[1] ?? '');
         $fieldName = trim($valueConditions[0]);
         $conditionResult = false;
         switch ($conditionOperator) {
@@ -1157,9 +1157,9 @@ class GeneralUtility implements SingletonInterface
             default:
                 $value = self::getGlobal($fieldName, $gp);
                 if (is_array($value)) {
-                    $conditionResult = (count($value) > 0);
+                    $conditionResult = (bool)$value;
                 } else {
-                    $conditionResult = strlen(trim($value)) > 0;
+                    $conditionResult = trim($value) !== '';
                 }
         }
 

@@ -1,11 +1,13 @@
 <?php
 
+use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
+
 defined('TYPO3') or die();
 
-\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPlugin(
+ExtensionManagementUtility::addPlugin(
     [
-        'LLL:EXT:formhandler/Resources/Private/Language/locallang_db.xlf:tt_content.list_type_pi1',
-        'formhandler_pi1',
+        'label' => 'LLL:EXT:formhandler/Resources/Private/Language/locallang_db.xlf:tt_content.list_type_pi1',
+        'value' => 'formhandler_pi1',
     ],
     'CType',
     'formhandler'
@@ -24,7 +26,7 @@ $GLOBALS['TCA']['tt_content']['types']['formhandler_pi1']['showitem'] = '
 --div--;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:tabs.extended';
 
 $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist']['formhandler_pi1'] = 'pi_flexform';
-\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPiFlexFormValue(
+ExtensionManagementUtility::addPiFlexFormValue(
     '*',
     'FILE:EXT:formhandler/Configuration/FlexForms/flexform_ds.xml',
     'formhandler_pi1'
